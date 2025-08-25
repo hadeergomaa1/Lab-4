@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>JS Drum Kit</title>
+  <style>
+    body {
+      background: #222;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .keys {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      max-width: 800px;
+    }
+
+    .key {
+      border: .4rem solid black;
+      border-radius: .5rem;
+      margin: 1rem;
+      font-size: 1.5rem;
+      padding: 1rem .5rem;
+      transition: all 0.07s ease;
+      width: 100px;
+      text-align: center;
+      color: white;
+      background: rgba(0,0,0,0.4);
+      text-shadow: 0 0 5px black;
+      cursor: pointer;
+    }
+
+    .playing {
+      transform: scale(1.1);
+      border-color: #ffc600;
+      box-shadow: 0 0 1rem #ffc600;
+    }
+
+    kbd {
+      display: block;
+      font-size: 2rem;
+    }
+
+    .sound {
+      font-size: 1rem;
+      color: #ffc600;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="keys">
+    <div data-key="65" class="key">
+      <kbd>A</kbd>
+      <span class="sound">clap</span>
+    </div>
+    <div data-key="83" class="key">
+      <kbd>S</kbd>
+      <span class="sound">hihat</span>
+    </div>
+    <div data-key="68" class="key">
+      <kbd>D</kbd>
+      <span class="sound">kick</span>
+    </div>
+    <div data-key="70" class="key">
+      <kbd>F</kbd>
+      <span class="sound">openhat</span>
+    </div>
+    <div data-key="71" class="key">
+      <kbd>G</kbd>
+      <span class="sound">boom</span>
+    </div>
+    <div data-key="72" class="key">
+      <kbd>H</kbd>
+      <span class="sound">ride</span>
+    </div>
+    <div data-key="74" class="key">
+      <kbd>J</kbd>
+      <span class="sound">snare</span>
+    </div>
+    <div data-key="75" class="key">
+      <kbd>K</kbd>
+      <span class="sound">tom</span>
+    </div>
+    <div data-key="76" class="key">
+      <kbd>L</kbd>
+      <span class="sound">tink</span>
+    </div>
+  </div>
+
+  
+  <audio data-key="65" src="https://actions.google.com/sounds/v1/cartoon/wood_plank_flicks.ogg"></audio>
+  <audio data-key="83" src="https://actions.google.com/sounds/v1/impacts/wood_thump.ogg"></audio>
+  <audio data-key="68" src="https://actions.google.com/sounds/v1/alarms/beep_short.ogg"></audio>
+  <audio data-key="70" src="https://actions.google.com/sounds/v1/cartoon/clang_and_wobble.ogg"></audio>
+  <audio data-key="71" src="https://actions.google.com/sounds/v1/cartoon/metal_clank.ogg"></audio>
+  <audio data-key="72" src="https://actions.google.com/sounds/v1/cartoon/pop.ogg"></audio>
+  <audio data-key="74" src="https://actions.google.com/sounds/v1/cartoon/slide_whistle.ogg"></audio>
+  <audio data-key="75" src="https://actions.google.com/sounds/v1/cartoon/twang.ogg"></audio>
+  <audio data-key="76" src="https://actions.google.com/sounds/v1/cartoon/wood_plank_flicks.ogg"></audio>
+
+  <script>
+  function playSoundByKeyCode(keyCode) {
+    const audio = document.querySelector(`audio[data-key="${keyCode}"]`);
+    const key = document.querySelector(`.key[data-key="${keyCode}"]`);
+    if (!audio) return;
+    audio.currentTime = 0;
+    audio.play();
+    key.classList.add("playing");
+  }
+
+  function playSound(e) {
+    playSoundByKeyCode(e.keyCode);
+  }
+
+  function playSoundClick(e) {
+    const keyCode = e.currentTarget.getAttribute("data-key");
+    playSoundByKeyCode(keyCode);
+  }
+
+  function removeTransition(e) {
+    if (e.propertyName !== "transform") return;
+    this.classList.remove("playing");
+  }
+
+  const keys = document.querySelectorAll(".key");
+  keys.forEach(key => {
+    key.addEventListener("transitionend", removeTransition);
+    key.addEventListener("click", playSoundClick); // ✅ دعم الماوس
+  });
+
+  window.addEventListener("keydown", playSound);
+</script>
+
+
+</body>
+</html>
+
+     
+
